@@ -3,7 +3,7 @@
 Proyecto nativo inicial para Xiaomi Vela JS Quick App.
 
 ## Objetivo
-Marcador de pádel táctil para la Xiaomi Smart Band 9 (pantalla 192 × 490 px; designWidth 96).
+Marcador de pádel táctil para la Xiaomi Smart Band 9 (pantalla 192 × 490 px; designWidth 192).
 
 ## Reglas configuradas
 - Mejor de 3 sets.
