@@ -5,13 +5,17 @@
   "versionCode": 1,
   "minPlatformVersion": 1000,
   "icon": "/common/icon.png",
-  "deviceTypeList": ["watch"],
+  "deviceTypeList": [
+    "watch"
+  ],
   "features": [
-    { "name": "system.router" }
+    {
+      "name": "system.router"
+    }
   ],
   "config": {
     "logLevel": "log",
-    "designWidth": 96
+    "designWidth": 192
   },
   "router": {
     "entry": "pages/index",
