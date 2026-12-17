@@ -1,0 +1,18 @@
+{
+  "name": "padel-score-vela",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PADEL SCORE para Xiaomi Smart Band 9 con Xiaomi Vela JS",
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "build": "aiot build",
+    "start": "aiot start --watch",
+    "release": "aiot release"
+  },
+  "devDependencies": {
+    "@aiot-toolkit/jsc": "^1.0.3",
+    "aiot-toolkit": "^2.0.5"
+  }
+}
