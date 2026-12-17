@@ -1,56 +1,12 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101b18">
-  <title>PADEL SCORE</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="app">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">P</span><span>PADEL <strong>SCORE</strong></span></div>
-      <span class="live"><i></i> PARTIDO</span>
-    </header>
-
-    <section class="match-heading">
-      <p class="eyebrow">MARCADOR EN DIRECTO</p>
-      <h1>¡A jugar!</h1>
-      <p class="subtitle">Toca el lado de la pareja que gana el punto.</p>
-    </section>
-
-    <section class="scoreboard" aria-label="Marcador">
-      <div class="score-head">
-        <span>PAREJA</span><span>SETS</span><span>JUEGOS</span><span>PUNTOS</span>
-      </div>
-      <div class="team-row team-a">
-        <div class="team-name"><span class="team-dot"></span><span id="name-a">Pareja A</span></div>
-        <div class="score-cell sets" id="sets-a">0</div>
-        <div class="score-cell games" id="games-a">0</div>
-        <button class="point-button" id="point-a" aria-label="Sumar punto a Pareja A">0</button>
-      </div>
-      <div class="team-row team-b">
-        <div class="team-name"><span class="team-dot"></span><span id="name-b">Pareja B</span></div>
-        <div class="score-cell sets" id="sets-b">0</div>
-        <div class="score-cell games" id="games-b">0</div>
-        <button class="point-button" id="point-b" aria-label="Sumar punto a Pareja B">0</button>
-      </div>
-    </section>
-
-    <div class="status-panel">
-      <span class="status-label">SITUACIÓN</span>
-      <strong id="status">Primer juego</strong>
-      <span id="detail">Mejor de 3 sets</span>
-    </div>
-
-    <section class="actions">
-      <button class="secondary-button" id="undo" disabled>↶ Deshacer</button>
-      <button class="secondary-button reset-button" id="reset">Reiniciar partido</button>
-    </section>
-
-    <footer>PROTOTIPO · PADEL SCORE</footer>
-  </main>
-  <script src="scoring.js"></script>
-</body>
-</html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#050505"><title>PADEL SCORE</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="app">
+<header class="topbar"><div class="brand"><span class="brand-icon">P</span><span>PADEL <b>SCORE</b></span></div><span class="live"><i></i> EN JUEGO</span></header>
+<section class="intro"><p class="eyebrow">MARCADOR</p><h1>Partido en directo</h1><p class="subtitle">Toca el color de la pareja que gana el punto</p></section>
+<section class="scoreboard" aria-label="Marcador del partido">
+<button class="team-card team-a" id="point-a" aria-label="Sumar punto a pareja roja"><span class="team-label"><i></i> PAREJA A</span><span class="point-value" id="score-a">0</span><span class="team-subscore" id="subscore-a">0-0</span></button>
+<button class="team-card team-b" id="point-b" aria-label="Sumar punto a pareja azul"><span class="team-label"><i></i> PAREJA B</span><span class="point-value" id="score-b">0</span><span class="team-subscore" id="subscore-b">0-0</span></button>
+</section>
+<section class="match-info"><span class="info-dot"></span><div><strong id="status">Primer juego</strong><small id="detail">Mejor de 3 sets · Tie-break en 5-5</small></div></section>
+<nav class="actions" aria-label="Controles del partido"><button class="action-button" id="undo" disabled><span>↶</span> Deshacer</button><button class="action-button reset" id="reset"><span>⟲</span> Reiniciar</button></nav>
+<footer>PADEL SCORE <span>·</span> TANTEO AUTOMÁTICO</footer></main><script src="scoring.js"></script></body></html>
