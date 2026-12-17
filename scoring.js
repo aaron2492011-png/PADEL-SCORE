@@ -22,7 +22,8 @@
 
   function winSet(team) {
     match.sets[team]++;
-    match.games = team === 0 ? [6, 5] : [5, 6];
+    // El tie-break se juega al llegar a 5-5: el set termina 7-6.
+    match.games = team === 0 ? [7, 6] : [6, 7];
     match.points = [0, 0];
     match.tiePoints = [0, 0];
     match.tieBreak = false;
