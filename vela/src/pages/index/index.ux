@@ -1,0 +1,271 @@
+<template>
+  <div class="page">
+    <div class="top">
+      <text class="brand">PADEL SCORE</text>
+      <text class="sets-label">SETS  {{sets[0]}} - {{sets[1]}}</text>
+    </div>
+
+    <div class="teams">
+      <div class="team team-a" onclick="addPoint(0)">
+        <text class="team-name">PAREJA A</text>
+        <text class="point">{{tieBreak ? tiePoints[0] : points[0]}}</text>
+        <text class="detail">{{games[0]}} JUEGOS</text>
+        <text class="tap">TOCAR PARA SUMAR</text>
+      </div>
+
+      <div class="team team-b" onclick="addPoint(1)">
+        <text class="team-name">PAREJA B</text>
+        <text class="point">{{tieBreak ? tiePoints[1] : points[1]}}</text>
+        <text class="detail">{{games[1]}} JUEGOS</text>
+        <text class="tap">TOCAR PARA SUMAR</text>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <text class="status">{{status}}</text>
+      <div class="controls">
+        <div class="control" onclick="undo"><text>DESHACER</text></div>
+        <div class="control reset" onclick="resetMatch"><text>REINICIAR</text></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+function freshState() {
+  return {
+    points: [0, 0],
+    games: [0, 0],
+    sets: [0, 0],
+    tieBreak: false,
+    tiePoints: [0, 0],
+    matchOver: false,
+    status: "PARTIDO EN JUEGO"
+  }
+}
+
+function cloneState(s) {
+  return {
+    points: s.points.slice(),
+    games: s.games.slice(),
+    sets: s.sets.slice(),
+    tieBreak: s.tieBreak,
+    tiePoints: s.tiePoints.slice(),
+    matchOver: s.matchOver,
+    status: s.status
+  }
+}
+
+export default {
+  private: Object.assign(freshState(), {
+    history: []
+  }),
+
+  saveHistory() {
+    this.history.push(cloneState(this))
+    if (this.history.length > 30) this.history.shift()
+  },
+
+  addPoint(team) {
+    if (this.matchOver) return
+    this.saveHistory()
+
+    if (this.tieBreak) {
+      this.tiePoints[team] += 1
+      var a = this.tiePoints[0]
+      var b = this.tiePoints[1]
+      if ((a >= 7 || b >= 7) && Math.abs(a - b) >= 2) {
+        this.finishSet(a > b ? 0 : 1)
+      } else {
+        this.status = "TIE-BREAK · A " + a + " - " + b + " B"
+      }
+      return
+    }
+
+    var other = team === 0 ? 1 : 0
+    var p = this.points[team]
+    var o = this.points[other]
+
+    if (p === "AD") {
+      this.winGame(team)
+    } else if (p === 40 && o === 40) {
+      this.points[team] = "AD"
+      this.status = "VENTAJA PAREJA " + (team === 0 ? "A" : "B")
+    } else if (o === "AD") {
+      this.points[other] = 40
+      this.status = "IGUALES"
+    } else if (p === 40) {
+      this.winGame(team)
+    } else {
+      var next = p === 0 ? 15 : (p === 15 ? 30 : 40)
+      this.points[team] = next
+      this.status = "PARTIDO EN JUEGO"
+    }
+  },
+
+  winGame(team) {
+    this.games[team] += 1
+    this.points = [0, 0]
+
+    if (this.games[0] === 5 && this.games[1] === 5) {
+      this.tieBreak = true
+      this.tiePoints = [0, 0]
+      this.status = "TIE-BREAK A 7"
+      return
+    }
+
+    if (this.games[team] >= 6 && this.games[team] - this.games[team === 0 ? 1 : 0] >= 2) {
+      this.finishSet(team)
+    } else {
+      this.status = "JUEGO PARA PAREJA " + (team === 0 ? "A" : "B")
+    }
+  },
+
+  finishSet(team) {
+    this.games[team] += this.tieBreak ? 1 : 0
+    this.sets[team] += 1
+    this.games = [0, 0]
+    this.points = [0, 0]
+    this.tiePoints = [0, 0]
+    this.tieBreak = false
+
+    if (this.sets[team] === 2) {
+      this.matchOver = true
+      this.status = "GANA PAREJA " + (team === 0 ? "A" : "B")
+    } else {
+      this.status = "SET PARA PAREJA " + (team === 0 ? "A" : "B")
+    }
+  },
+
+  undo() {
+    if (!this.history.length) return
+    var previous = this.history.pop()
+    this.points = previous.points
+    this.games = previous.games
+    this.sets = previous.sets
+    this.tieBreak = previous.tieBreak
+    this.tiePoints = previous.tiePoints
+    this.matchOver = previous.matchOver
+    this.status = previous.status
+  },
+
+  resetMatch() {
+    this.points = [0, 0]
+    this.games = [0, 0]
+    this.sets = [0, 0]
+    this.tieBreak = false
+    this.tiePoints = [0, 0]
+    this.matchOver = false
+    this.status = "PARTIDO EN JUEGO"
+    this.history = []
+  }
+}
+</script>
+
+<style>
+.page {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: #050608;
+  padding-left: 4px;
+  padding-right: 4px;
+  padding-top: 8px;
+  padding-bottom: 6px;
+}
+.top {
+  height: 36px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.brand {
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.sets-label {
+  color: #b7bdc8;
+  font-size: 8px;
+  margin-top: 2px;
+}
+.teams {
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+}
+.team {
+  flex: 1;
+  width: 100%;
+  border-radius: 13px;
+  margin-top: 3px;
+  margin-bottom: 3px;
+  align-items: center;
+  justify-content: center;
+}
+.team-a {
+  background-color: #a92335;
+}
+.team-b {
+  background-color: #174e9c;
+}
+.team-name {
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.point {
+  color: #ffffff;
+  font-size: 39px;
+  font-weight: bold;
+  margin-top: 1px;
+  margin-bottom: 0px;
+}
+.detail {
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: bold;
+}
+.tap {
+  color: #ffffff;
+  font-size: 6px;
+  margin-top: 5px;
+  opacity: 0.8;
+}
+.bottom {
+  height: 49px;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.status {
+  color: #d7dce5;
+  font-size: 7px;
+  margin-bottom: 5px;
+}
+.controls {
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.control {
+  width: 48%;
+  height: 23px;
+  border-radius: 8px;
+  background-color: #292d35;
+  align-items: center;
+  justify-content: center;
+}
+.reset {
+  background-color: #45404a;
+}
+.control text {
+  color: #ffffff;
+  font-size: 7px;
+  font-weight: bold;
+}
+</style>
