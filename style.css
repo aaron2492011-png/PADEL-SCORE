@@ -18,3 +18,15 @@
   .point-value { font-size:clamp(48px, 27vw, 70px); letter-spacing:-3px; }
   .team-subscore { margin-top:5px; font-size:22px; }
 }
+
+/* Simulador visual de la pulsera al abrir la demo en móvil, tablet u ordenador */
+@media (min-width: 241px), (min-height: 521px) {
+  body { min-height:100vh; padding:24px; background:#090909; }
+  .app { width:192px; height:490px; max-width:192px; padding:0; margin:auto; overflow:hidden; border:7px solid #252525; border-radius:58px; background:#000; box-shadow:0 0 0 2px #080808,0 24px 70px #000b; display:flex; flex-direction:column; }
+  .topbar,.intro,.match-info,.actions,footer { display:none !important; }
+  .scoreboard { width:100%; height:100%; max-width:none; flex:1; min-height:0; margin:0; padding:9px 7px; gap:8px; border:0; border-radius:48px; box-shadow:none; background:#000; }
+  .team-card { flex:1; min-height:0; height:50%; width:100%; border-radius:32px; padding:8px 2px; }
+  .team-label { top:13px; font-size:8px; letter-spacing:1.4px; }
+  .point-value { font-size:65px; letter-spacing:-3px; }
+  .team-subscore { margin-top:5px; font-size:22px; }
+}
